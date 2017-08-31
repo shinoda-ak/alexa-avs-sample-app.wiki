@@ -1,14 +1,14 @@
 RPI2 kernel build for Conextant-4mic
 
-# RPI2上で Conexant AudioSmart® 4-Mic用のLinuxカーネルをビルド＆インストールする方法
+## RPI2上で Conexant AudioSmart® 4-Mic用のLinuxカーネルをビルド＆インストールする方法
 
-## 事前準備
-### Micro SDカード(8GB以上）に Raspbianデスクトップ版をインストール（NOOBS可）
+### 事前準備
+#### Micro SDカード(8GB以上）に Raspbianデスクトップ版をインストール（NOOBS可）
 
-### インターネット接続
+#### インターネット接続
  LANケーブル or Wi-Fi は問わない。ACEWANはおそらくNG.
 
-### ディスクスペースの確保(SDカードが８GBのとき用）
+#### ディスクスペースの確保(SDカードが８GBのとき用）
 
 ８GBのSDカードではKernelビルドに必要なディスク容量が足らないため、不要なアプリケーションを削除する
 
@@ -33,24 +33,23 @@ Filesystem      Size  Used Avail Use% Mounted on
 
 ↑Avail 1.5G 以上ならばたぶんOK（e.g. Avail 2.3G)
 
-## ビルドツールのインストール
+### ビルドツールのインストール
 
 ``` bash
 $ apt-get install git bc apt-get install git bc libncurses5-dev libncursesw5-dev
 ```
 
 
-## Kernel ソースの入手
+### Kernel ソースの入手
 
-### 既に **ビルド済みのソース** がある場合
+#### 既に **ビルド済みのソース** がある場合
 
 $HOMEフォルダ直下に **rpi-linuxフォルダ**(1.4GB)を配置し、 後述の **インストール** から実施してください。
 
 ※ビルドの設定およびビルドは不要です.
 
 
-
-### インターネットから取得する場合
+#### インターネットから取得する場合
 
 下記のコマンドで github.com からソースを取得します。
 
@@ -63,7 +62,7 @@ $ git checkout
 
 
 
-## ビルド設定
+### ビルド設定
 
 ``` bash
 $ KERNEL=kernel7
@@ -87,7 +86,7 @@ $ make menuconfig
 
 .config に保存で、OK→ Exit
 
-## ビルド
+### ビルド
 
 ``` bash
 $ KERNEL=kernel7
@@ -97,7 +96,7 @@ $ make -j4 zImage modules dtbs
 ※３〜４時間かかります
 
 
-## インストール
+### インストール
 
 ``` bash
 $ KERNEL=kernel7
@@ -109,7 +108,7 @@ $ sudo cp arch/arm/boot/zImage /boot/$KERNEL.img
 ```
 
 
-## config.txt の設定
+### config.txt の設定
 テキストエディタで/boot/config.txt を編集します。
 
 NOOBSを使用している場合は、再起動後 <shift>キーでSafeモードにし、config.txtの設定で編集します。
@@ -129,7 +128,7 @@ program_usb_boot_mode=1
 dtparam=audio=off
 ```
 
-## カーネルの起動と確認
+### カーネルの起動と確認
 
 いつも通りRPI2を起動します。
 
@@ -146,10 +145,10 @@ card 0: cxsmtspkpiusb [cxsmtspk-pi-usb] が表示されれば成功です。
 
 
 
-# automated_install.sh のトラブルシューティング
+## automated_install.sh のトラブルシューティング
 
 
-## JavaClient が起動しないエラー
+### JavaClient が起動しないエラー
 
 [https://forums.developer.amazon.com/questions/40214/issue-with-finding-libvlcso-and-libvlccoreso-in-li.html](https://forums.developer.amazon.com/questions/40214/issue-with-finding-libvlcso-and-libvlccoreso-in-li.html)
 
@@ -165,7 +164,7 @@ $ sudo ln -s /usr/lib/arm-linux-gnueabihf/libvlcore.so.8 ./libvlcore.so
 $ sudo ln -s /usr/lib/arm-linux-gnueabihf/libvlc.so.5 ./libvlc.so
 ```
 
-## wakeWordAgent がビルドできない
+### wakeWordAgent がビルドできない
 
 GCCのバージョンがv6だとビルド(リンク)できない？
 
@@ -184,7 +183,7 @@ $ sudo apt-get install gcc-4.7 g++-4.7
 $ gcc --version
 ```
 
-## 所有者権限変更でのエラー
+### 所有者権限変更でのエラー
 
 root権限の tLED ファイルへのアクセス権限がない？
 
@@ -205,7 +204,7 @@ sudo chown -R $User:$Group $Origin
 
 
 
-# アプリケーションの詳細ログの見方
+## アプリケーションの詳細ログの見方
 
 alexa-avs-sample-app のメインアプリケーションは samples/javaClient のGUIアプリです。
 
@@ -218,7 +217,7 @@ $ tail -f alexa-avs-sample-app/samples/javaclient/logs/application.log
 ```
 
 
-# 電源投入時に自動で起動する方法
+## 電源投入時に自動で起動する方法
 
 本プロジェクトではJavaのGUIが必須となるため、Windowシステム起動後に実行する必要があります。
 
