@@ -184,7 +184,7 @@ $ sudo apt-get install gcc-4.7 g++-4.7
 $ gcc --version
 ```
 
-## recordingAgent がビルドできない? (要確認←そういう問題じゃない？）
+## 所有者権限変更でのエラー
 
 root権限の tLED ファイルへのアクセス権限がない？
 
@@ -197,11 +197,10 @@ chown: changing ownership of '/home/pi/alexa-avs-sample-app/samples/tLED/rpi_ws2
 .
 ```
 
-automated_install.sh を sudo 付きで実行
+sudo 付きで chown を実行するように変更
 
 ``` bash
-$ cd ~/alexa-avs-sample-app
-$ sudo ./automated_install.sh
+sudo chown -R $User:$Group $Origin
 ```
 
 
@@ -216,4 +215,18 @@ AWSへのリクエスト／レスポンスの詳細を見るには、以下の�
 
 ``` bash
 $ tail -f alexa-avs-sample-app/samples/javaclient/logs/application.log
+```
+
+
+# 電源投入時に自動で起動する方法
+
+本プロジェクトではJavaのGUIが必須となるため、Windowシステム起動後に実行する必要があります。
+
+参考：[Raspberry Piでプログラムを自動起動する5種類の方法を比較・解説](http://hendigi.karaage.xyz/2016/11/auto-boot/)
+
+
+*~/.config/lxsession/LXDE-pi/autostart* に実行するスクリプトを下記のように追記します。
+
+``` bash
+$ echo @/home/pi/startup.sh >> ~/.config/lxsession/LXDE-pi/autostart
 ```
