@@ -184,9 +184,9 @@ $ sudo apt-get install gcc-4.7 g++-4.7
 $ gcc --version
 ```
 
-## recordingAgent後のchownのアクセス権限エラー
+## recordingAgent がビルドできない? (要確認←そういう問題じゃない？）
 
-tLED ファイルへのアクセス権限がない？
+root権限の tLED ファイルへのアクセス権限がない？
 
 ``` bash
 ========== Compiling Recording Agent ==========
@@ -197,8 +197,23 @@ chown: changing ownership of '/home/pi/alexa-avs-sample-app/samples/tLED/rpi_ws2
 .
 ```
 
-sudo 付きで chown 実行
+automated_install.sh を sudo 付きで実行
 
 ``` bash
-sudo chown -R $User:$Group $Origin
+$ cd ~/alexa-avs-sample-app
+$ sudo ./automated_install.sh
+```
+
+
+
+# アプリケーションの詳細ログの見方
+
+alexa-avs-sample-app のメインアプリケーションは samples/javaClient のGUIアプリです。
+
+このアプリケーションがAWSとの通信および音声の制御などを行っているようです。
+
+AWSへのリクエスト／レスポンスの詳細を見るには、以下のコマンドを実行します。
+
+``` bash
+$ tail -f alexa-avs-sample-app/samples/javaclient/logs/application.log
 ```
