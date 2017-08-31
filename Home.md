@@ -184,9 +184,9 @@ $ sudo apt-get install gcc-4.7 g++-4.7
 $ gcc --version
 ```
 
-## recordingAgent がビルドできない? (要確認←そういう問題じゃない？）
+## recordingAgent後のchownのアクセス権限エラー
 
-root権限の tLED ファイルへのアクセス権限がない？
+tLED ファイルへのアクセス権限がない？
 
 ``` bash
 ========== Compiling Recording Agent ==========
@@ -197,9 +197,8 @@ chown: changing ownership of '/home/pi/alexa-avs-sample-app/samples/tLED/rpi_ws2
 .
 ```
 
-automated_install.sh を sudo 付きで実行
+sudo 付きで chown 実行
 
 ``` bash
-$ cd ~/alexa-avs-sample-app
-$ sudo ./automated_install.sh
+sudo chown -R $User:$Group $Origin
 ```
