@@ -229,9 +229,9 @@ $ tail -f alexa-avs-sample-app/samples/javaclient/logs/application.log
 ```
 
 
-## 電源投入時に自動で起動する方法
+## 電源投入時に自動実行する方法
 
-本プロジェクトではJavaのGUIが必須となるため、Windowシステム起動後に実行する必要があります。
+本プロジェクトではJavaのGUIが必須となるため、Windowシステム起動後に自動実行する必要があります。
 
 参考：[Raspberry Piでプログラムを自動起動する5種類の方法を比較・解説](http://hendigi.karaage.xyz/2016/11/auto-boot/)
 
